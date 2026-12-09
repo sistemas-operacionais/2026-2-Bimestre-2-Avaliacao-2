@@ -1,16 +1,21 @@
-# Notas de aula de 2026.1.FIXME - Python FIXME
+# Atividade 2.2 - Problema clássicos de concorrência
 
 ## Informações gerais
 
-- **Público alvo**: alunos da disciplina de **Introdução a lógica e programação** do curso de [Infoweb](https://diatinf.ifrn.edu.br/cursos/tecnico-em-informatica-para-internet/) na [DIATINF](https://diatinf.ifrn.edu.br/) no [CNAT-IFRN](https://portal.ifrn.edu.br/campus/natalcentral/)
-- **Professor**: [L A Minora](https://github.com/leonardo-minora/)
-- **Objetivo**:
-  1. FIXME
+- **Público-alvo**: estudantes da disciplina de **Sistemas Operacionais** do curso de [TADS](https://diatinf.ifrn.edu.br/cursos/tecnologia-em-analise-e-desenvolvimento-de-sistemas/) na [DIATINF](https://diatinf.ifrn.edu.br/).
+- **Professor**: [L. A. Minora](https://github.com/leonardo-minora/).
+- **Objetivo geral**: implementar solução em tecnologias diferentes os problemas clássicos de concorrência (jantar dos filósofos, produtor e consumidor, leitor e escritor, bardeiro)
 
 ---
-## Notas de aula [slides pdf](FIXME)
-1. FIXME
+## Exemplo em python
+
+### jantar dos filósofos
+
+### produtor e consumidor
+
+### leitor e escritor
+
+### bardeiro
 
 ---
-## Exercícios [Lista de exercícios](/lista.md) FIXME
-1. FIXME
+## Equipes
