@@ -4,7 +4,7 @@
 
 Este relato faz parte do processo avaliativo (Atividade 2.2) da disciplina de **Sistemas Operacionais** no curso superior de **Tecnologia em Análise e Desenvolvimento de Sistemas (TADS)**, ofertado pela **Diretoria Acadêmica de Gestão e Tecnologia da Informação (DIATINF)** do **Campus Natal-Central** do **Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte (IFRN)**, sob orientação do Prof. [L. A. Minora](https://github.com/leonardo-minora/).
 
-O objetivo principal deste trabalho é implementar, analisar e demonstrar soluções para os **problemas clássicos de concorrência** em diferentes tecnologias (com foco inicial em Python e conteinerização), evidenciando o controle de seções críticas, exclusão mútua e prevenção de *deadlocks* e *starvation*.
+O objetivo principal deste trabalho é implementar, analisar e demonstrar soluções para os **problemas clássicos de concorrência** em diferentes tecnologias (com foco inicial em Java e conteinerização), evidenciando o controle de seções críticas, exclusão mútua e prevenção de *deadlocks* e *starvation*.
 
 > **📹 Vídeos de Execução:** Os registros em vídeo referentes à execução dos códigos podem ser acessados por meio dos links abaixo:
 
@@ -30,9 +30,9 @@ Exemplo de código do Leitor Escritor: https://youtu.be/P_BjmMbEOCQ?si=dCPLREyVG
 Na programação concorrente, múltiplas tarefas (*threads* ou processos) disputam o acesso a recursos compartilhados. Sem mecanismos adequados de sincronização, ocorrem condições de corrida (*race conditions*), inconsistência de dados, impasses (*deadlocks*) ou inanição (*starvation*).
 
 Para resolver os quatro problemas clássicos abordados nesta atividade, utilizamos primitivas fundamentais de sincronização:
-- **Mutex (`threading.Lock`):** Garante exclusão mútua, permitindo que apenas uma *thread* acesse uma seção crítica por vez.
-- **Semáforos (`threading.Semaphore`):** Controlam o acesso a recursos com capacidade limitada e permitem a sinalização entre tarefas (dormir/acordar).
-- **Variáveis de Condição / Monitores (`threading.Condition`):** Permitem que *threads* aguardem até que uma condição específica de estado seja satisfeita.
+- **Mutex (`ReetrantLock`):** Garante exclusão mútua, permitindo que apenas uma *thread* acesse uma seção crítica por vez.
+- **Semáforos (`Semaphore`):** Controlam o acesso a recursos com capacidade limitada e permitem a sinalização entre tarefas através dos métodos acquire() e release().
+- **Variáveis de Condição / Monitores (`Condition`):** Permitem que *threads* aguardem até que uma condição específica de estado seja satisfeita usando Condition ou os métodos nativos do monitor de qualquer objeto dentro de um bloco *synchronized*.
 
 ---
 
