@@ -1,26 +1,23 @@
 # Atividade 2.2 - Problema clássicos de concorrência
 
-## Informações gerais
+## 1. Informações gerais
 
 - **Público-alvo**: estudantes da disciplina de **Sistemas Operacionais** do curso de [TADS](https://diatinf.ifrn.edu.br/cursos/tecnologia-em-analise-e-desenvolvimento-de-sistemas/) na [DIATINF](https://diatinf.ifrn.edu.br/).
 - **Professor**: [L. A. Minora](https://github.com/leonardo-minora/).
 - **Objetivo geral**: implementar solução em tecnologias diferentes os problemas clássicos de concorrência (jantar dos filósofos, produtor e consumidor, leitor e escritor, bardeiro)
 
 ---
-## Exemplo em python
+## 2. Exemplo em python
 
-### jantar dos filósofos
+### 2.1. jantar dos filósofos
 
-### produtor e consumidor
+### 2.2. produtor e consumidor
 
-### leitor e escritor
+### 2.3. leitor e escritor
 
-### bardeiro
-Que ótimo que você está explorando isso! Mesmo sendo novato em programação, acompanhar o **Problema do Barbeiro Dorminhoco** em Python é uma excelente forma de visualizar como várias tarefas (`threads`) acontecem ao mesmo tempo sem bagunçar os dados.
+### 2.4. bardeiro
 
-Em Python, usamos o módulo `threading` para criar *threads* (tarefas que rodam concorrentemente) e as classes `Lock` (nosso *mutex*) e `Semaphore` (nosso semáforo).
-
-#### Código Completo em Python
+#### 2.4.1. Código Completo em Python
 
 ```python
 import random
@@ -110,7 +107,7 @@ print("Simulação encerrada.")
 
 ```
 
-#### Explicação Passo a Passo (Para Quem Está Começando)
+#### 2.4.2. Explicação Passo a Passo (Para Quem Está Começando)
 
 Se você ainda não tem intimidade com programação concorrente, foque nestes quatro pontos:
 
@@ -123,7 +120,7 @@ Se você ainda não tem intimidade com programação concorrente, foque nestes q
 
 * **Por que `time.sleep(...)` fica FORA do `with mutex:`?** O `time.sleep` simula o tempo de cortar cabelo. Se ficasse dentro do `mutex`, ninguém mais conseguiria nem verificar se há vaga na sala de espera enquanto o corte acontece.
 
-#### Como Testar e Observar o Comportamento
+#### 2.4.3. Como Testar e Observar o Comportamento
 
 1. Salve o código como `barbeiro.py` e rode no terminal com `python barbeiro.py`.
 2. Como o tempo de chegada e de corte usa `random.uniform(...)`, cada execução gera uma ordem diferente.
@@ -133,4 +130,9 @@ Qual parte desse código você gostaria de destrinchar primeiro — como funcion
 
 
 ---
-## Equipes
+## 3. Equipes
+
+| Linguagem | Time | Repositório |
+| --------- | ---- | ----------- |
+| C++       | Artur Lima Melo<br>Arthur Vinicius Barreto Demetrio<br>Caio Lucas Alves de Oliveira            | [github](https://github.com/ArturLimaMelo/2026-2-Bimestre-1-Atividade-3) |
+| Elixir    | Fábio Hudson Gomes de Souza (composição da equipe a confirmar) | [github](https://github.com/hudy1717/2026-2-Bimestre-2-Avaliacao-2) |
