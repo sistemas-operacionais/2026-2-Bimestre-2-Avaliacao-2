@@ -6,9 +6,16 @@ Este relato faz parte do processo avaliativo (Atividade 2.2) da disciplina de **
 
 O objetivo principal deste trabalho é implementar, analisar e demonstrar soluções para os **problemas clássicos de concorrência** em diferentes tecnologias (com foco inicial em Python e conteinerização), evidenciando o controle de seções críticas, exclusão mútua e prevenção de *deadlocks* e *starvation*.
 
-> **📹 Vídeos de Execução:** Os registros em vídeo referentes à execução dos códigos podem ser acessados na pasta compartilhada do grupo *(atualizar link se necessário)*.
+> **📹 Vídeos de Execução:** Os registros em vídeo referentes à execução dos códigos podem ser acessados por meio dos links abaixo:
 
----
+Exemplo de código do Barbeiro Dorminhoco: https://youtu.be/0mB0aKt44Mc?si=o4XAAraUj1N3FG_A
+
+Exemplo de código do Jantar dos Filósofos: https://youtu.be/ii__ACP9E9c?si=AEi_Q8FqgukMm9hW
+
+Exemplo de código do Produtor Consumidor: https://youtu.be/WPYfUMlGND0?si=inwbNQ2eiEvVAWM6
+
+Exemplo de código do Leitor Escritor: https://youtu.be/P_BjmMbEOCQ?si=dCPLREyVGmjzIHjW
+
 
 ## 👥 Equipe de Desenvolvimento
 
