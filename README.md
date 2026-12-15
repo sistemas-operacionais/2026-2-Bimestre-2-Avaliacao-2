@@ -136,3 +136,4 @@ Qual parte desse código você gostaria de destrinchar primeiro — como funcion
 | --------- | ---- | ----------- |
 | C++       | Artur Lima Melo<br>Arthur Vinicius Barreto Demetrio<br>Caio Lucas Alves de Oliveira            | [github](https://github.com/ArturLimaMelo/2026-2-Bimestre-1-Atividade-3) |
 | Elixir    | Fábio Hudson Gomes de Souza (composição da equipe a confirmar) | [github](https://github.com/hudy1717/2026-2-Bimestre-2-Avaliacao-2) |
+| Kotlin    | Ana Letícia Vidal de Oliveira<br>Iago Vinícius Souza de Sales<br>Valentine Varela |[github](https://github.com/oliveiravidal-blip/2026-2-Bimestre-2-Avaliacao-2) |
