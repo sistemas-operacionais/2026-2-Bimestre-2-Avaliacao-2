@@ -84,7 +84,7 @@ Terminal
 
 **Estratégia de Solução:** Uso de um `Lock` (mutex) para proteger o acesso ao *buffer* aliado a dois semáforos contadores: `vagas_disponiveis` (iniciado com o tamanho máximo do *buffer*) e `itens_disponiveis` (iniciado em `0`).
 
-#### 💻 Código Implementado (`ProdutoConsumidor.java`)
+#### 💻 Código Implementado (`ProdutorConsumidor.java`)
 
 ```java
 package concorrencia;
@@ -152,7 +152,74 @@ Terminal
 #### 💻 Código Implementado (`LeitorEscritor.java`)
 
 ```java
-# TODO: Adicionar implementação de LeitorEscritor.java
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class LeitorEscritor {
+
+    private final Semaphore mutexLeitores = new Semaphore(1);
+    private final Semaphore recurso = new Semaphore(1);
+    private int leitoresAtivos = 0;
+    private int dadoCompartilhado = 0;
+
+    public void ler(int idLeitor) {
+        try {
+            mutexLeitores.acquire();
+            leitoresAtivos++;
+            if (leitoresAtivos == 1) {
+                recurso.acquire();
+            }
+            mutexLeitores.release();
+
+            System.out.println("[Leitor " + idLeitor + "] Lendo valor: " + dadoCompartilhado
+                    + " (Leitores ativos: " + leitoresAtivos + ")");
+            Thread.sleep(ThreadLocalRandom.current().nextInt(400, 900));
+
+            mutexLeitores.acquire();
+            leitoresAtivos--;
+            if (leitoresAtivos == 0) {
+                recurso.release();
+            }
+            mutexLeitores.release();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public void escrever(int idEscritor) {
+        try {
+            recurso.acquire();
+            dadoCompartilhado += 10;
+            System.out.println(">>> [Escritor " + idEscritor + "] Escreveu novo valor: " + dadoCompartilhado);
+            Thread.sleep(ThreadLocalRandom.current().nextInt(700, 1200));
+            System.out.println("<<< [Escritor " + idEscritor + "] Liberou o recurso.");
+            recurso.release();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        LeitorEscritor sistema = new LeitorEscritor();
+        Thread[] threads = new Thread[8];
+
+        for (int i = 0; i < threads.length; i++) {
+            final int id = i + 1;
+            if (i % 3 == 0) {
+                threads[i] = new Thread(() -> sistema.escrever(id));
+            } else {
+                threads[i] = new Thread(() -> sistema.ler(id));
+            }
+            threads[i].start();
+            Thread.sleep(150);
+        }
+
+        for (Thread t : threads) {
+            t.join();
+        }
+        System.out.println("=== Fim da simulacao Leitor-Escritor ===");
+    }
+}
 ```
 
 **📥 Execução do Código:**
@@ -161,13 +228,24 @@ A execução foi simulada em um ambiente totalmente isolado utilizando o **Dock
 
 Bash 
 ```bash
-docker build -t 
-docker run --rm 
+docker build -t barbeiro-e-leitor-escritor
+docker run --rm barbeiro-e-leitor-escritor LeitorEscritor
 ```
 Saída do terminal do contêiner:
 Terminal
 ```text
-
+>>> [Escritor 1] Escreveu novo valor: 10
+<<< [Escritor 1] Liberou o recurso.
+[Leitor 2] Lendo valor: 10 (Leitores ativos: 1)
+[Leitor 6] Lendo valor: 10 (Leitores ativos: 4)
+[Leitor 3] Lendo valor: 10 (Leitores ativos: 2)
+[Leitor 5] Lendo valor: 10 (Leitores ativos: 3)
+[Leitor 8] Lendo valor: 10 (Leitores ativos: 5)
+>>> [Escritor 4] Escreveu novo valor: 20
+<<< [Escritor 4] Liberou o recurso.
+>>> [Escritor 7] Escreveu novo valor: 30
+<<< [Escritor 7] Liberou o recurso.
+=== Fim da simulacao Leitor-Escritor ===
 ```
 
 ---
@@ -179,20 +257,130 @@ Terminal
 2. Se o barbeiro estiver ocupado e houver cadeira livre na espera, o cliente senta e aguarda.
 3. Se todas as cadeiras da sala de espera estiverem ocupadas, o cliente vai embora.
 
-#### 💻 Código Implementado (`barbeiro.java`)
+#### 💻 Código Implementado (`BarbeiroDorminhoco.java`)
 
 ```java
-# TODO: Adicionar implementação de barbeiro.java
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class BarbeiroDorminhoco {
+
+    private static final int CADEIRAS_ESPERA = 3;
+    private static final int TOTAL_CLIENTES = 10;
+
+    private final Semaphore clientesProntos = new Semaphore(0);
+    private final Semaphore barbeiroPronto = new Semaphore(0);
+    private final Semaphore mutex = new Semaphore(1);
+    private int cadeirasLivres = CADEIRAS_ESPERA;
+
+    public void barbeiroTrabalha() {
+        try {
+            while (true) {
+                System.out.println("[Barbeiro] Sem clientes. Indo dormir...");
+                clientesProntos.acquire();
+
+                mutex.acquire();
+                cadeirasLivres++;
+                mutex.release();
+
+                barbeiroPronto.release();
+                System.out.println("[Barbeiro] Cortando o cabelo...");
+                Thread.sleep(ThreadLocalRandom.current().nextInt(600, 1200));
+                System.out.println("[Barbeiro] Finalizou o corte.");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public void clienteChega(int id) {
+        try {
+            mutex.acquire();
+            if (cadeirasLivres > 0) {
+                cadeirasLivres--;
+                System.out.println("[Cliente " + id + "] Sentou na espera. Livres: " + cadeirasLivres);
+                clientesProntos.release();
+                mutex.release();
+
+                barbeiroPronto.acquire();
+                System.out.println("[Cliente " + id + "] Tendo o cabelo cortado.");
+            } else {
+                mutex.release();
+                System.out.println("[Cliente " + id + "] Barbearia cheia! Foi embora.");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        BarbeiroDorminhoco barbearia = new BarbeiroDorminhoco();
+
+        Thread threadBarbeiro = new Thread(barbearia::barbeiroTrabalha);
+        threadBarbeiro.setDaemon(true);
+        threadBarbeiro.start();
+
+        Thread[] clientes = new Thread[TOTAL_CLIENTES];
+        for (int i = 1; i <= TOTAL_CLIENTES; i++) {
+            final int id = i;
+            clientes[i - 1] = new Thread(() -> barbearia.clienteChega(id));
+            clientes[i - 1].start();
+            Thread.sleep(ThreadLocalRandom.current().nextInt(150, 500));
+        }
+
+        for (Thread c : clientes) {
+            c.join();
+        }
+        Thread.sleep(1500);
+        System.out.println("=== Fim da simulacao do Barbeiro ===");
+    }
+}
 ```
 
 #### 📥 Execução e Saída do Terminal
 
 ```bash
-java barbeiro.java
+docker build -t barbeiro-e-leitor-escritor
+docker run --rm barbeiro-e-leitor-escritor BarbeiroDorminhoco
 ```
 
 ```text
-
+[Barbeiro] Sem clientes. Indo dormir...
+[Cliente 1] Sentou na espera. Livres: 2
+[Barbeiro] Cortando o cabelo...
+[Cliente 1] Tendo o cabelo cortado.
+[Cliente 2] Sentou na espera. Livres: 2
+[Cliente 3] Sentou na espera. Livres: 1
+[Cliente 4] Sentou na espera. Livres: 0
+[Cliente 5] Barbearia cheia! Foi embora.
+[Barbeiro] Finalizou o corte.
+[Barbeiro] Sem clientes. Indo dormir...
+[Barbeiro] Cortando o cabelo...
+[Cliente 2] Tendo o cabelo cortado.
+[Cliente 6] Sentou na espera. Livres: 0
+[Cliente 7] Barbearia cheia! Foi embora.
+[Cliente 8] Barbearia cheia! Foi embora.
+[Barbeiro] Finalizou o corte.
+[Barbeiro] Sem clientes. Indo dormir...
+[Barbeiro] Cortando o cabelo...
+[Cliente 3] Tendo o cabelo cortado.
+[Cliente 9] Sentou na espera. Livres: 0
+[Cliente 10] Barbearia cheia! Foi embora.
+[Barbeiro] Finalizou o corte.
+[Barbeiro] Sem clientes. Indo dormir...
+[Barbeiro] Cortando o cabelo...
+[Cliente 4] Tendo o cabelo cortado.
+[Barbeiro] Finalizou o corte.
+[Barbeiro] Sem clientes. Indo dormir...
+[Barbeiro] Cortando o cabelo...
+[Cliente 6] Tendo o cabelo cortado.
+[Barbeiro] Finalizou o corte.
+[Barbeiro] Sem clientes. Indo dormir...
+[Barbeiro] Cortando o cabelo...
+[Cliente 9] Tendo o cabelo cortado.
+[Barbeiro] Finalizou o corte.
+[Barbeiro] Sem clientes. Indo dormir...
+=== Fim da simulacao do Barbeiro ===
 ```
 
 ---
