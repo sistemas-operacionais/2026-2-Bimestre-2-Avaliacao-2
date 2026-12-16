@@ -1,0 +1,19 @@
+{
+  "name": "avaliacao-2-2-concorrencia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulações em TypeScript dos problemas clássicos de concorrência",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "filosofos": "tsx src/index.ts filosofos",
+    "produtor-consumidor": "tsx src/index.ts produtor-consumidor",
+    "leitores-escritores": "tsx src/index.ts leitores-escritores",
+    "barbeiro": "tsx src/index.ts barbeiro",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

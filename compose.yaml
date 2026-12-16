@@ -1,0 +1,8 @@
+services:
+  concorrencia-typescript:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: atividade-so-concorrencia
+    # Executa o programa e encerra o contêiner quando as simulações terminarem.
+    # Para acompanhar os logs: docker compose up
