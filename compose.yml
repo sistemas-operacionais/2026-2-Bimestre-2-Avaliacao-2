@@ -1,0 +1,20 @@
+services:
+  barbeiro:
+    build: .
+    command: clojure -M:utf8 problemas_classicos/barbeiro.clj
+
+  jantar-dos-filosofos:
+    build: .
+    command: clojure -M:utf8 problemas_classicos/jantar_dos_filosofos.clj
+
+  leitor-e-escritor:
+    build: .
+    command: clojure -M:utf8 problemas_classicos/leitor_e_escritor.clj
+
+  produtor-e-consumidos:
+    build: .
+    command: clojure -M:utf8 problemas_classicos/produtor_e_consumidos.clj
+
+  completo:
+    build: .
+    command: clojure -M:utf8 problemas_classicos/completo.clj
