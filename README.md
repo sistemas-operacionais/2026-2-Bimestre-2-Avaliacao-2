@@ -5,7 +5,6 @@
 - **Público-alvo**: estudantes da disciplina de **Sistemas Operacionais** do curso de [TADS](https://diatinf.ifrn.edu.br/cursos/tecnologia-em-analise-e-desenvolvimento-de-sistemas/) na [DIATINF](https://diatinf.ifrn.edu.br/).
 - **Professor**: [L. A. Minora](https://github.com/leonardo-minora/).
 - **Objetivo geral**: implementar solução em tecnologias diferentes os problemas clássicos de concorrência (jantar dos filósofos, produtor e consumidor, leitor e escritor, bardeiro)
-
 ---
 ## 2. Exemplo em python
 
@@ -136,3 +135,4 @@ Qual parte desse código você gostaria de destrinchar primeiro — como funcion
 | --------- | ---- | ----------- |
 | C++       | Artur Lima Melo<br>Arthur Vinicius Barreto Demetrio<br>Caio Lucas Alves de Oliveira            | [github](https://github.com/ArturLimaMelo/2026-2-Bimestre-1-Atividade-3) |
 | Elixir    | Fábio Hudson Gomes de Souza (composição da equipe a confirmar) | [github](https://github.com/hudy1717/2026-2-Bimestre-2-Avaliacao-2) |
+| Java      | Guilherme da Silva Cruz<br>Maria Clara Batista Viana Silva<br>José Vine Nunes Martins Araújo            | [github](https://github.com/vianabatista04/2026-2-Bimestre-2-Avaliacao-2) |
